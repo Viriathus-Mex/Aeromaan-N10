@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeromaan Nivel 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: the viriathus house style (black, fine gold rules, classic serif) presenting a project
+   IDEA the studio's own colour-proposal sheet, extended into a project book: gold-framed plates with captions
+   PICTURE the arrival door full-bleed (opens on click); the cut-away model; the plan keyed to each plate
+   COLOUR fixed brand palette: near-black ground, warm ivory ink, antique gold rules, burgundy only for the route
+   TYPE Cinzel for the VIRIATHUS mark and small labels, Cormorant Garamond titles, EB Garamond text
+   LAYOUT laptop: hero full width, concept + palette, model, sticky plan + plates; phone: everything stacks */
+:root{color-scheme:dark;--bg:#161616;--ink:#ece6da;--mut:#aaa294;--line:#3a352c;--gold:#b9975b;--card:#1d1d1c;--acc:#c0504a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);line-height:1}
+.logo b{font:400 clamp(20px,2.2vw,26px)/1 Cinzel,"Times New Roman",serif;letter-spacing:.42em;margin-right:-.42em;position:relative}
+.logo b sup{font-size:.32em;letter-spacing:0;position:absolute;right:-.2em;top:0}
+.logo hr{width:100%;border:0;border-top:1px solid var(--gold);margin:6px 0 5px}
+.logo i{font:400 clamp(10px,1vw,12px)/1 Cinzel,serif;font-style:normal;letter-spacing:.2em;margin-right:-.2em}
+.lbl{font:400 13px/1.3 Cinzel,serif;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);background:rgba(22,22,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
+.top nav{display:flex;gap:24px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--mut);padding:10px 0;font:400 13px/1 Cinzel,serif;letter-spacing:.18em}
+.top nav a:hover,.top nav a:focus-visible{color:var(--gold)}
+.hero{position:relative;background:#0d0d0d;overflow:hidden}
+.hero .frame{position:relative;aspect-ratio:1352/1080;width:min(100%,calc((100svh - 64px) * 1352 / 1080));margin:0 auto;overflow:hidden}
+.hero .frame>img{position:absolute;inset:0;width:100%;height:100%}
+.hero .frame>img.leaf{inset:auto;top:23.148%;height:71.111%;transition:transform 2.6s cubic-bezier(.45,.05,.25,1);will-change:transform}
+.hero .frame>img.leaf.l{left:28.402%;width:23.669%}
+.hero .frame>img.leaf.r{left:52.071%;width:21.746%}
+.hero.is-open .frame>img.leaf.l{transform:translateX(-102.5%)}
+.hero.is-open .frame>img.leaf.r{transform:translateX(102.72%)}
+.hero .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:110px max(5vw,16px) 30px;background:linear-gradient(transparent,rgba(10,10,10,.88));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.hero h1{margin:6px 0 0;font-size:clamp(40px,5.4vw,60px);line-height:1.02;color:#f4efe6}
+.hero p{margin:8px 0 0;max-width:34em;color:#d3ccc0;font-style:italic}
+.btn{font:400 13px/1 Cinzel,serif;letter-spacing:.18em;min-height:46px;padding:14px 22px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--gold);color:#161616}
+.btn:focus-visible,.dot:focus-visible,input:focus-visible,.top a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(34px,3.8vw,48px);line-height:1.05;margin:10px 0 16px}
+.rule{width:72px;border:0;border-top:1px solid var(--gold);margin:14px 0 18px}
+.lead{max-width:36em;color:var(--mut);margin:0}
+.concept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pal{display:grid;gap:16px}
+.pal .sw{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:22px;align-items:stretch}
+.pal .chip{border:1px solid var(--gold);padding:6px;min-height:150px}
+.pal .chip i{display:block;height:100%}
+.pal .tx{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding-block:4px}
+.pal h3{margin:4px 0 0;font-size:clamp(28px,2.6vw,36px);line-height:1.05;color:#f4efe6}
+.pal em{color:var(--mut)}
+.pal .ref{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;font:400 12px/1 Cinzel,serif;letter-spacing:.18em;color:var(--mut)}
+.model{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.model figure{margin:0;border:1px solid var(--gold);padding:8px;background:#161616}
+.walk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:start}
+.planbox{position:sticky;top:84px}
+.plan{position:relative;aspect-ratio:1400/1292;background:#1d1d1c;border:1px solid var(--gold);overflow:hidden}
+.plan img{position:absolute;inset:0;width:100%;height:100%;filter:invert(.86) sepia(.25);opacity:.85}
+.plan svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid var(--gold);background:#161616;color:var(--gold);font:500 13px/28px "EB Garamond",serif;text-align:center;cursor:pointer;padding:0;transition:transform .25s,background .25s,color .25s}
+.dot.on{background:var(--gold);color:#161616;transform:scale(1.25)}
+.plannote{font-size:16px;color:var(--mut);margin-top:12px;font-style:italic}
+.plate{margin:0 0 clamp(44px,6vw,80px)}
+.plate .ph{border:1px solid var(--gold);padding:7px}
+.plate img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.plate.tall img{aspect-ratio:auto}
+.plate figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;margin-top:16px}
+.plate .n{font:400 14px/1 Cinzel,serif;color:var(--gold);padding-top:10px;letter-spacing:.1em}
+.plate h3{margin:0;font-size:30px;line-height:1.1;color:#f4efe6}
+.plate p{grid-column:2;margin:0;color:var(--mut);max-width:40em}
+.chips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font:400 12px/1.4 Cinzel,serif;letter-spacing:.14em;color:var(--gold)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.cmpw{border:1px solid var(--gold);padding:7px}
+.cmp{position:relative;aspect-ratio:3/4;overflow:hidden;user-select:none;max-height:80svh;margin-inline:auto;width:100%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:1px;background:var(--gold)}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:1px solid var(--gold);background:rgba(22,22,22,.75)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .tag{position:absolute;top:14px;padding:6px 10px;background:rgba(15,15,15,.7);font:400 11px/1 Cinzel,serif;letter-spacing:.18em;color:var(--ink)}
+.vid video{width:100%;background:#000;border:1px solid var(--gold);padding:7px}
+.alt{background:#111}
+footer{border-top:1px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .lbl{color:var(--gold)}
+@media (max-width:900px){.walk,.concept,.ab,.model{grid-template-columns:minmax(0,1fr)}.planbox{position:relative;top:0}}
+@media (max-width:700px){.hero .cap{position:static;padding:22px 16px 28px;background:#0d0d0d}}
+@media (max-width:600px){body{font-size:17px}.top nav{gap:16px}.pal .sw{grid-template-columns:96px minmax(0,1fr);gap:16px}.pal .chip{min-height:120px}.dot{width:24px;height:24px;margin:-12px 0 0 -12px;line-height:22px;font-size:12px}.plate h3{font-size:26px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .leaf,.dot{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Viriathus"><b>VIRIATHUS<sup>®</sup></b><hr><i>ANTIGÜEDADES • INTERIORISMO</i></a>
+  <nav><a href="#maqueta">Maqueta</a><a href="#recorrido">Recorrido</a><a href="#antes-despues">Antes y después</a><a href="#video">Video</a></nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="frame">
+    <img src="puerta_fondo.jpg" alt="Entrada con la puerta corrediza bajo la trabe original; detrás, la sala y la recepción">
+    <img class="leaf l" src="hoja_izq.jpg" alt="">
+    <img class="leaf r" src="hoja_der.jpg" alt="">
+  </div>
+    <div class="cap">
+      <div>
+        <span class="lbl">Rubén Darío · Polanco · CDMX</span><h1>Aeromaan, Nivel 10</h1>
+        <p>Oficinas en Rubén Darío, Polanco. La estructura original queda a la vista y el mobiliario antiguo le da carácter.</p>
+      </div>
+      <button class="btn" id="door" type="button" aria-pressed="false">ABRIR LA PUERTA</button>
+    </div>
+  
+</section>
+
+<section class="band">
+  <div class="wrap concept">
+    <div>
+      <span class="lbl">El concepto</span>
+      <h2>Lo industrial a la vista, lo antiguo como protagonista</h2>
+      <hr class="rule">
+      <p class="lead">Losacero, vigas negras e instalaciones de color quedan expuestas. Sobre esa base entran piezas con historia: una biblioteca tallada, terciopelos, cuero y latón. Canceles de estilo neoyorkino en Gris Martillo ordenan los espacios sin cerrarlos.</p>
+    </div>
+    <div class="pal" aria-label="Propuesta de colores">
+      <span class="lbl">Propuesta de colores</span>
+      <p class="lead" style="font-style:italic;margin:-6px 0 4px">Esmalte Comex 100 Total, acabado brillante.</p>
+      <div class="sw"><div class="chip"><i style="background:#B8341A"></i></div><div class="tx"><div><span class="lbl">Tubería roja</span><h3>Bermellón Inglés</h3><em>Comex 100 Total</em></div><div class="ref"><span>Ref. aproximada</span><span>#B8341A</span></div></div></div>
+      <div class="sw"><div class="chip"><i style="background:#0B3E94"></i></div><div class="tx"><div><span class="lbl">Tubería azul</span><h3>Azul Intenso</h3><em>Comex 100 Total</em></div><div class="ref"><span>Ref. aproximada</span><span>#0B3E94</span></div></div></div>
+      <div class="sw"><div class="chip"><i style="background:linear-gradient(135deg,#6a6f72,#4f5457 55%,#5e6366)"></i></div><div class="tx"><div><span class="lbl">Cancelería</span><h3>Gris Martillo</h3><em>Comex · 312-06</em></div><div class="ref"><span>Ref. aproximada</span><span>#5E6366</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="maqueta">
+  <div class="wrap model">
+    <figure><img src="maqueta.jpg" alt="Maqueta del Nivel 10 vista desde arriba, sin fachada ni losa, con las vigas de acero" loading="lazy"></figure>
+    <div>
+      <span class="lbl">La maqueta</span>
+      <h2>Todo el piso de una mirada</h2>
+      <hr class="rule">
+      <p class="lead">Sin fachada ni losa, solo con las vigas de acero que salen de la columna central. Se leen los canceles en Gris Martillo, la puerta de la entrada, la biblioteca que divide sala y coworking, la sala de juntas, la dirección, la cocina y los baños.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recorrido" style="padding-top:0">
+  <div class="wrap walk">
+    <div class="planbox">
+      <span class="lbl">Planta</span><h2>El recorrido</h2>
+      <div class="plan" id="plan">
+        <img src="planta.png" alt="Planta del Nivel 10 con el mobiliario y los canceles">
+        <svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <p class="plannote">De la llegada a la panorámica. Tocá un número para ir a ese espacio.</p>
+    </div>
+    <div id="plates"></div>
+  </div>
+</section>
+
+<section class="band alt" id="antes-despues">
+  <div class="wrap ab">
+    <div>
+      <span class="lbl">Antes y después</span><h2>La trabe original se queda</h2><hr class="rule">
+      <p class="lead">La trabe dañada y las armaduras blancas de la entrada no se tapan: la puerta nueva cuelga de ellas, como parte del diseño. Deslizá la línea para pasar de la obra a la propuesta.</p>
+    </div>
+    <div class="cmpw"><div class="cmp" id="cmp">
+      <img src="antes.jpg" alt="Estado actual de la obra en la entrada">
+      <img class="after" src="despues.jpg" alt="Propuesta con la puerta instalada">
+      <div class="bar"></div>
+      <span class="tag" style="left:14px">Hoy</span><span class="tag" style="right:14px">Propuesta</span>
+      <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    </div></div>
+  </div>
+</section>
+
+<section class="band vid" id="video">
+  <div class="wrap">
+    <span class="lbl">Video</span><h2>El recorrido en un minuto</h2>
+    <p class="lead" style="margin-bottom:24px">Toda la oficina, de la entrada a la panorámica.</p>
+    <video controls preload="metadata" playsinline poster="r11.jpg" src="recorrido.mp4"></video>
+  </div>
+</section>
+
+<footer class="band">
+  <a class="logo" href="https://viriathus.com.mx" aria-label="viriathus.com.mx"><b>VIRIATHUS<sup>®</sup></b><hr><i>ANTIGÜEDADES • INTERIORISMO</i></a>
+  <span class="lbl">viriathus.com.mx</span>
+  <span class="lbl">Mérida 22 · Roma Norte · Ciudad de México</span>
+</footer>
+
+<script>
+{
+const S=[
+ ['01','Llegada','r01b.jpg','Puerta corrediza de cuatro hojas de acero, con ojos de buey, colgada de las armaduras bajo la trabe original.',['Acero pintado','Ruedas de acero negro','Trabe existente'],31.04,19.64],
+ ['02','Sala y recepción','r02.jpg','Sofá curvo de terciopelo vino, sillones azules y mesas de travertino frente al muro de nogal. Al fondo, la biblioteca antigua.',['Terciopelo','Nogal','Travertino'],47.25,28.57],
+ ['03','Mueble y guardado','r03.jpg','El guardado de nogal separa la sala del coworking sin muros: de un lado la biblioteca, del otro, almacenaje.',['Nogal','Herrajes de latón'],64.4,31.49],
+ ['04','Coworking','r04.jpg','Barra de trabajo contra la ventana y mesa de ámbar con sillas Cesca, frente al librero de postes cromados.',['Ámbar','Rejilla de ratán','Cromo'],74.45,36.31],
+ ['05','Sala de juntas','r05.jpg','Mesa ovalada laqueada en vino para doce personas, sillones de cuero negro y cancelería neoyorkina.',['Laca vino','Cuero','Gris Martillo'],77.75,62.5],
+ ['06','Sala de estar','r06.jpg','Sofá modular mostaza, reflectores de trípode y la ciudad de fondo.',['Terciopelo mostaza','Latón','Madera'],53.57,74.11],
+ ['07','Dirección','r07.jpg','Escritorio antiguo de nogal con cubierta de cuero verde entre canceles de vidrio, con puerta ventana a la sala de estar.',['Nogal','Cuero','Gris Martillo'],31.04,68.75],
+ ['08','Cocina','r08.jpg','Mesa redonda de roble con sillas Tucroma y barra curva de acero inoxidable.',['Roble','Cuero','Acero inoxidable'],23.9,56.25],
+ ['09','Hacia el baño','r09.jpg','El mostrador de acero remachado con engranajes y, al fondo, el muro curvo que lleva a los baños.',['Acero remachado','Concreto aparente'],39.56,42.86],
+ ['10','Baño','r10.jpg','Espejos ojo de buey de latón, lavabos sobre piedra y el muro original con el helipuerto pintado.',['Latón','Piedra','Muro original'],10.71,31.85,1],
+ ['11','Panorámica','r11.jpg','La recepción frente a la columna central: todo el piso de una mirada.',['Acero','Concreto','Vidrio'],47.25,44.35]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plates=document.getElementById('plates');
+plates.innerHTML=S.map(s=>`<figure class="plate${s[7]?' tall':''}" id="p${s[0]}" data-k="${s[0]}"><div class="ph"><img loading="lazy" src="${s[2]}" alt="${esc(s[1])}"></div><figcaption><span class="n">${s[0]}</span><h3>${esc(s[1])}</h3><p>${esc(s[3])}</p><div class="chips">${s[4].map(c=>`<span>${esc(c)}</span>`).join('')}</div></figcaption></figure>`).join('');
+const plan=document.getElementById('plan');
+plan.insertAdjacentHTML('beforeend',S.map(s=>`<button class="dot" type="button" data-k="${s[0]}" style="left:${s[5]}%;top:${s[6]}%" aria-label="${esc(s[1])}">${Number(s[0])}</button>`).join(''));
+document.getElementById('route').innerHTML=`<polyline points="${S.map(s=>s[5]+','+s[6]).join(' ')}" fill="none" stroke="#b9975b" stroke-width="0.35" stroke-dasharray="1 1" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/>`;
+const dots=[...plan.querySelectorAll('.dot')];
+dots.forEach(d=>d.addEventListener('click',()=>document.getElementById('p'+d.dataset.k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})));
+const setOn=k=>dots.forEach(d=>d.classList.toggle('on',d.dataset.k===k));
+setOn('01');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setOn(e.target.dataset.k)},{rootMargin:'-45% 0px -45% 0px'});
+plates.querySelectorAll('.plate').forEach(p=>io.observe(p));
+const hero=document.querySelector('.hero'),door=document.getElementById('door');
+door.addEventListener('click',()=>{const o=hero.classList.toggle('is-open');door.textContent=o?'CERRAR LA PUERTA':'ABRIR LA PUERTA';door.setAttribute('aria-pressed',o)});
+const cmp=document.getElementById('cmp'),r=document.getElementById('cmpr');
+const upd=()=>cmp.style.setProperty('--p',r.value+'%');r.addEventListener('input',upd);upd();
+}
+</script>
+</body>
+</html>
